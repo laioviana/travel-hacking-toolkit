@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "last_updated": "2026-11-23",
+    "last_updated": "2026-11-30",
     "staleness_days": 7,
     "description": "Brazilian transfer bonuses (bonificadas) and point-purchase promos announced in the last 14 days, extracted from blog headlines. Only headline facts are stored; open the post (url) for end date, club-only tiers and minimums before acting.",
     "sources": [
@@ -17,21 +17,19 @@
   },
   "promos": [
     {
-      "kind": "transfer_bonus",
-      "pct": 80,
+      "kind": "purchase_promo",
+      "pct": 55,
       "pct_is_max": true,
-      "to_program": "smiles",
-      "from": [
-        "credit_cards_several"
-      ],
+      "to_program": "esfera",
+      "from": null,
       "includes_livelo": false,
-      "includes_esfera": false,
-      "end_date_inclusive": null,
-      "title": "Voltou! Smiles oferece até 80% de bônus nas transferências de pontos com parceiros",
-      "published": "2026-11-23",
-      "status": "check_post",
+      "includes_esfera": true,
+      "end_date_inclusive": "2026-11-30",
+      "title": "Acaba hoje! Compre pontos Esfera com até 55% de desconto com o cupom do PPV",
+      "published": "2026-11-30",
+      "status": "active",
       "urls": [
-        "https://pontospravoar.com/voltou-smiles-oferece-ate-80-de-bonus-nas-transferencias-de-pontos-com-parceiros/"
+        "https://pontospravoar.com/acaba-hoje-compre-pontos-esfera-ate-55-porcento-desconto-cupom-ppv/"
       ],
       "sources": [
         "pontospravoar"
@@ -40,103 +38,19 @@
     },
     {
       "kind": "transfer_bonus",
-      "pct": 27,
-      "pct_is_max": false,
-      "to_program": "latam_pass",
-      "from": [
-        "livelo"
-      ],
-      "includes_livelo": true,
-      "includes_esfera": false,
-      "end_date_inclusive": null,
-      "title": "Aproveite! LATAM Pass oferece 27% de bônus na transferência de pontos da Livelo",
-      "published": "2026-11-23",
-      "status": "check_post",
-      "urls": [
-        "https://pontospravoar.com/aproveite-latam-pass-oferece-27-porcento-bonus-transferencia-pontos-livelo/",
-        "https://passageirodeprimeira.com/latam-pass-oferece-27-de-bonus-na-transferencia-de-pontos-livelo/"
-      ],
-      "sources": [
-        "passageirodeprimeira",
-        "pontospravoar"
-      ],
-      "confidence": "LIKELY"
-    },
-    {
-      "kind": "purchase_promo",
-      "pct": 320,
+      "pct": 120,
       "pct_is_max": true,
       "to_program": "azul",
       "from": null,
       "includes_livelo": false,
       "includes_esfera": false,
-      "end_date_inclusive": null,
-      "title": "Azul Fidelidade oferece até 320% de bônus na compra de pontos",
-      "published": "2026-11-23",
-      "status": "check_post",
+      "end_date_inclusive": "2026-11-30",
+      "title": "Só hoje! Azul Fidelidade oferece até 120% de bônus na transferência de pontos Uau CAIXA",
+      "published": "2026-11-30",
+      "status": "active",
       "urls": [
-        "https://passageirodeprimeira.com/azul-fidelidade-oferece-ate-320-de-bonus-na-compra-de-pontos-2/"
-      ],
-      "sources": [
-        "passageirodeprimeira"
-      ],
-      "confidence": "UNVERIFIED"
-    },
-    {
-      "kind": "purchase_promo",
-      "pct": null,
-      "pct_is_max": true,
-      "to_program": "smiles",
-      "from": null,
-      "includes_livelo": false,
-      "includes_esfera": false,
-      "end_date_inclusive": null,
-      "title": "Smiles com bônus de até 375% na compra de milhas",
-      "published": "2026-11-21",
-      "status": "check_post",
-      "urls": [
-        "https://pontospravoar.com/smiles-bonus-ate-375-porcento-compra-milhas/"
-      ],
-      "sources": [
-        "pontospravoar"
-      ],
-      "confidence": "UNVERIFIED"
-    },
-    {
-      "kind": "purchase_promo",
-      "pct": 120,
-      "pct_is_max": false,
-      "to_program": null,
-      "from": null,
-      "includes_livelo": false,
-      "includes_esfera": false,
-      "end_date_inclusive": "2026-11-21",
-      "title": "Último dia! Hilton Honors oferece 120% de bônus na compra de pontos",
-      "published": "2026-11-21",
-      "status": "expired",
-      "urls": [
-        "https://passageirodeprimeira.com/ultimo-dia-hilton-honors-oferece-120-de-bonus-na-compra-de-pontos/"
-      ],
-      "sources": [
-        "passageirodeprimeira"
-      ],
-      "confidence": "UNVERIFIED"
-    },
-    {
-      "kind": "purchase_promo",
-      "pct": 66,
-      "pct_is_max": true,
-      "to_program": "latam_pass",
-      "from": null,
-      "includes_livelo": false,
-      "includes_esfera": false,
-      "end_date_inclusive": "2026-11-20",
-      "title": "Últimas horas! Compre milhas LATAM Pass com até 66% de desconto",
-      "published": "2026-11-20",
-      "status": "expired",
-      "urls": [
-        "https://pontospravoar.com/ultimas-horas-compre-milhas-latam-pass-ate-66-porcento-desconto/",
-        "https://passageirodeprimeira.com/ultimo-dia-latam-pass-oferece-ate-66-de-desconto-na-compra-de-milhas/"
+        "https://pontospravoar.com/so-hoje-azul-fidelidade-oferece-ate-120-porcento-bonus-transferencia-pontos-uau-caixa/",
+        "https://passageirodeprimeira.com/so-hoje-voce-pode-ganhar-ate-120-bonus-transferencias-pontos-uau-caixa/"
       ],
       "sources": [
         "passageirodeprimeira",
@@ -146,23 +60,84 @@
     },
     {
       "kind": "transfer_bonus",
-      "pct": 30,
+      "pct": 25,
       "pct_is_max": true,
-      "to_program": "accor",
-      "from": [
-        "azul"
-      ],
+      "to_program": "latam_pass",
+      "from": null,
       "includes_livelo": false,
       "includes_esfera": false,
-      "end_date_inclusive": "2026-11-19",
-      "title": "Últimas horas para ganhar até 30% de bônus ao transferir pontos Azul para ALL Accor",
-      "published": "2026-11-19",
-      "status": "expired",
+      "end_date_inclusive": "2026-11-30",
+      "title": "Últimas horas! ALL Accor oferece até 25% de bônus nas transferências de milhas do LATAM Pass",
+      "published": "2026-11-30",
+      "status": "active",
       "urls": [
-        "https://passageirodeprimeira.com/ultimas-horas-para-ganhar-ate-30-de-bonus-ao-transferir-pontos-azul-para-all-accor-2/"
+        "https://passageirodeprimeira.com/ultimas-horas-all-accor-oferece-ate-25-de-bonus-nas-transferencias-de-milhas-do-latam-pass/",
+        "https://pontospravoar.com/ultimas-horas-ganhe-25-porcento-bonus-transferencia-parceiros-selecionados-latam-pass/",
+        "https://passageirodeprimeira.com/ultimo-dia-para-ganhar-25-de-bonus-nas-transferencias-de-pontos-dos-cartoes-para-o-latam-pass/"
+      ],
+      "sources": [
+        "passageirodeprimeira",
+        "pontospravoar"
+      ],
+      "confidence": "LIKELY"
+    },
+    {
+      "kind": "purchase_promo",
+      "pct": 50,
+      "pct_is_max": true,
+      "to_program": null,
+      "from": null,
+      "includes_livelo": false,
+      "includes_esfera": false,
+      "end_date_inclusive": null,
+      "title": "Compre milhas no AAdvantage com até 50% de desconto",
+      "published": "2026-11-29",
+      "status": "check_post",
+      "urls": [
+        "https://passageirodeprimeira.com/compre-milhas-aadvantage-com-ate-50-desconto/"
       ],
       "sources": [
         "passageirodeprimeira"
+      ],
+      "confidence": "UNVERIFIED"
+    },
+    {
+      "kind": "purchase_promo",
+      "pct": 100,
+      "pct_is_max": true,
+      "to_program": null,
+      "from": null,
+      "includes_livelo": false,
+      "includes_esfera": false,
+      "end_date_inclusive": null,
+      "title": "IHG Rewards oferece até 100% de bônus na compra de pontos",
+      "published": "2026-11-29",
+      "status": "check_post",
+      "urls": [
+        "https://passageirodeprimeira.com/ihg-rewards-oferece-ate-100-de-bonus-na-compra-de-pontos-18/"
+      ],
+      "sources": [
+        "passageirodeprimeira"
+      ],
+      "confidence": "UNVERIFIED"
+    },
+    {
+      "kind": "purchase_promo",
+      "pct": 55,
+      "pct_is_max": true,
+      "to_program": "esfera",
+      "from": null,
+      "includes_livelo": false,
+      "includes_esfera": true,
+      "end_date_inclusive": null,
+      "title": "Compre pontos na Blackíssima da Esfera com até 55% de desconto com o cupom do PPV",
+      "published": "2026-11-27",
+      "status": "check_post",
+      "urls": [
+        "https://pontospravoar.com/compre-pontos-blackissima-esfera-ate-55-porcento-desconto-cupom-ppv/"
+      ],
+      "sources": [
+        "pontospravoar"
       ],
       "confidence": "UNVERIFIED"
     }
