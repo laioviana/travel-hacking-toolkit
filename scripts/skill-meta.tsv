@@ -46,3 +46,4 @@ avios	loyalty	Avios and Iberia Club. Off-peak pricing, Combine Avios, cheapest p
 status-matcher	loyalty	Live status match opportunities from your current elite statuses, via statusmatcher.com reports.	None (public site)	
 shopping-portals	loyalty	Compare shopping portals and cashback (Flying Blue, Avios eStore, Revolut, CashbackXL, Woolsocks) for a purchase in R$.	None (browser for live rates)	
 brazil-shopping	loyalty	Cashback and points per R$ for any Brazilian online store via Comparemania, valued at your cost basis.	None (public site)	
+post-intake	orchestration	Feed it an Instagram post or any travel tip. It fetches the slides, checks each claim against the toolkit, and adds what is new with a source and confidence.	None	
