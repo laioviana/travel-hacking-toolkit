@@ -6,12 +6,17 @@ the toolkit. Saves the slide images so the agent can read them, instead of the
 user sending screenshots.
 
 How it works:
-  1. Fetches the post's public embed page
-     (https://www.instagram.com/p/<code>/embed/captioned/). It needs no login and
-     carries the caption, the author and, for carousels, the URL of every slide.
-  2. Falls back to the post page's og: meta tags for the caption if the embed
-     page has none.
-  3. Downloads each slide image to .cache/instagram/<code>/ (gitignored).
+  1. Opens the post once in headless Chromium (scripts/instagram_browser.js, Node
+     Playwright), as a logged-out visitor. That reads the post data the page
+     carries, so every carousel slide comes back at full size, and downloads the
+     images in the same session. One page load per post, because Instagram
+     rate-limits cloud IPs after about one load. If it is blocked (429 or login
+     wall), the script stops there instead of spending more requests.
+  2. Without Node or Playwright, or when the browser finds no post: fetches the
+     public embed page (https://www.instagram.com/p/<code>/embed/captioned/),
+     which works from home IPs but from cloud IPs usually returns a login shell.
+  3. Falls back to the post page's og: meta tags for the caption.
+  4. Downloads each remaining slide image to .cache/instagram/<code>/ (gitignored).
 
 Hard rules:
 - Fail closed. If neither caption nor slides come back, exit 1 and say what failed,
@@ -38,6 +43,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -192,21 +199,78 @@ def parse_og(page):
     return {"caption": caption, "title": meta("og:title"), "image": meta("og:image")}
 
 
+# ---------- browser fallback ----------
+
+BROWSER_JS = os.path.join(REPO, "scripts", "instagram_browser.js")
+
+
+def run_browser(code, out_dir, images=True):
+    """Open the post once in headless Chromium (scripts/instagram_browser.js).
+
+    Used when the plain fetch gets Instagram's login shell. Returns the helper's
+    JSON, or a dict with only an error if Node or Playwright is missing.
+    """
+    if not shutil.which("node"):
+        return {"errors": ["browser fallback skipped: node is not installed"]}
+    try:
+        p = subprocess.run(["node", BROWSER_JS, code, out_dir],
+                           capture_output=True, text=True, timeout=120)
+        return json.loads(p.stdout.strip().splitlines()[-1])
+    except subprocess.TimeoutExpired:
+        return {"errors": ["browser fallback: timed out after 120 s"]}
+    except (ValueError, IndexError):
+        return {"errors": ["browser fallback: no output (" + (p.stderr.strip()[-200:] or "unknown error") + ")"]}
+
+
+def merge_browser(result, b):
+    for k in ("author", "date", "caption"):
+        result[k] = result[k] or b.get(k)
+    if b.get("slides"):
+        result["slides"] = b["slides"]
+        result["is_carousel"] = b.get("is_carousel", False)
+        result["source"] = "browser"
+    result["errors"].extend(b.get("errors", []))
+
+
 # ---------- main ----------
 
-def run(code, out_dir, images=True):
+def run(code, out_dir, images=True, browser=True):
     url = f"https://www.instagram.com/p/{code}/"
     result = {"shortcode": code, "url": url, "author": None, "date": None, "caption": None,
               "is_carousel": False, "slides": [], "errors": []}
+    # Browser first: from cloud IPs the plain embed fetch returns the login shell
+    # and only spends Instagram's rate limit. One page load gets everything.
+    blocked = False
+    if browser:
+        merge_browser(result, run_browser(code, out_dir, images))
+        blocked = any("429" in e or "login wall" in e for e in result["errors"])
+    if any(s.get("file") for s in result["slides"]) and result["caption"]:
+        return finish(result, out_dir, images)
+    if blocked:
+        # More requests now only extend the block.
+        result["errors"].append("stopped after the browser was blocked; wait ~10 min and run once more, "
+                                "or send screenshots")
+        return finish(result, out_dir, images)
+
     try:
         raw, _ = http_get(url + "embed/captioned/")
-        result.update(parse_embed(raw.decode("utf-8", "replace")))
+        emb = parse_embed(raw.decode("utf-8", "replace"))
+        for k in ("author", "date", "caption"):
+            result[k] = result[k] or emb[k]
+        if not result["slides"]:
+            result["slides"], result["is_carousel"] = emb["slides"], emb["is_carousel"]
+        if not emb["caption"] and not emb["slides"]:
+            result["errors"].append("embed page: HTTP 200 but no post data (Instagram served its "
+                                    "login/app shell; retry later or send screenshots)")
     except Exception as e:  # noqa: BLE001 - report every failure by host
         result["errors"].append("embed page: " + describe_error(url, e))
 
     if not result["caption"]:
         try:
-            raw, _ = http_get(url)
+            raw, final = http_get(url)
+            if "/accounts/login" in final:
+                result["errors"].append("post page: redirected to the login wall "
+                                        "(retry later or send screenshots)")
             og = parse_og(raw.decode("utf-8", "replace"))
             result["caption"] = og["caption"]
             if not result["slides"] and og["image"]:
@@ -215,8 +279,14 @@ def run(code, out_dir, images=True):
         except Exception as e:  # noqa: BLE001
             result["errors"].append("post page: " + describe_error(url, e))
 
+    return finish(result, out_dir, images)
+
+
+def finish(result, out_dir, images):
     for i, s in enumerate(result["slides"], 1):
         s["index"] = i
+        if s.get("file"):  # already downloaded by the browser fallback
+            continue
         s["file"] = None
         if not images or s["kind"] == "video":
             continue
@@ -237,6 +307,7 @@ def main():
     ap.add_argument("post", nargs="?", help="post URL or shortcode")
     ap.add_argument("--out", help="directory for slide images (default .cache/instagram/<code>)")
     ap.add_argument("--no-images", action="store_true", help="caption and slide URLs only")
+    ap.add_argument("--no-browser", action="store_true", help="skip the headless Chromium fallback")
     ap.add_argument("--parse-file", help="parse a saved embed HTML file offline (tests)")
     a = ap.parse_args()
 
@@ -251,7 +322,7 @@ def main():
     except ValueError as e:
         print(json.dumps({"errors": [str(e)]}), file=sys.stdout)
         return 2
-    res = run(code, a.out or os.path.join(CACHE, code), images=not a.no_images)
+    res = run(code, a.out or os.path.join(CACHE, code), images=not a.no_images, browser=not a.no_browser)
     print(json.dumps(res, ensure_ascii=False, indent=2))
     got_slides = any(s.get("file") for s in res["slides"]) or (a.no_images and res["slides"])
     if not res["caption"] and not got_slides:

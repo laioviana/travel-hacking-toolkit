@@ -21,13 +21,17 @@ The user follows Brazilian miles creators (Instagram carousels, reels, blogs). T
 
 **Instagram script output** (JSON): `author`, `date`, `caption`, and `slides[]`, each with a saved `file` in `.cache/instagram/<code>/` or an `error`.
 
-- **Read every slide file with the Read tool.** The data in a carousel is in the images, not in the caption.
+**How the script gets the post.** It opens the post once in headless Chromium (`scripts/instagram_browser.js`, called automatically). That reads every carousel slide at full size and downloads them. If the post data isn't on the page, it falls back to `og:image`, which is only the first slide, cropped square; the `errors` list says so. It uses one page load per post. If that load is blocked, the script stops instead of making more requests. Without Node or Playwright it falls back to a plain fetch of the embed page, which works from home IPs but usually not from cloud IPs.
+
+- **Read every slide file with the Read tool.** The data in a carousel is in the images, not in the caption. Do this even when the caption looks complete: the image can carry fine print, other tiers or a different date.
 - Read slides in order. A slide marked `video` cannot be read: note it as skipped.
 - **When the script fails:**
   - **Error names a host as blocked or unreachable** (`www.instagram.com`, or an image host such as `scontent-xxx.cdninstagram.com`): ask for that exact host with `update_environment` (cloud sessions). The user approves it on a card. Then run the script again.
-  - **HTTP 401 or 429** (login wall or rate limit): wait, then try once more. If it fails again, ask the user for screenshots of the slides you could not get, and only those.
+  - **HTTP 401 or 429, or "login wall"** (Instagram rate-limits a cloud IP after about one page load): wait about 10 minutes with a background `sleep 600`, then run the script **once** more. Retrying sooner extends the block. Don't call Instagram's private endpoints or fake a crawler user agent: auto mode blocks both as unauthorized access.
+  - **Still failing:** the `web-fetch` agent can usually read the caption from the public page. It **cannot** deliver the image, because it shortens long links and Instagram's image links only work in full. A caption from web-fetch is the caption only. Say in the report that the image was not read, and ask the user for screenshots of the slides.
   - **Permission denied** for the script: tell the user the one allow rule to add (see "Setup"). Don't try another way around it.
 - Never fill in a slide from memory or from the caption. Missing slides are listed as missing.
+- **The report always says what was read:** caption only, or caption plus N of M slides.
 
 ## 2. Extract claims
 
@@ -99,4 +103,5 @@ End with one line on what was skipped and why (US-only, video not readable, slid
 
 - **Network (cloud sessions):** the environment must allow `www.instagram.com` plus the image host the script names when it fails. Ask for each with `update_environment` on the first failure. The image host differs by region, so it may take one extra approval the first time.
 - **Permission:** if auto mode blocks the script as unauthorized access, the user adds this allow rule to `.claude/settings.json` (or `settings.local.json`): `"Bash(python3 scripts/instagram_post.py:*)"`.
+- **Browser fallback:** needs Node with Playwright (`require('playwright')`). Cloud sessions have it pre-installed. On a local machine, run `npm i --no-save playwright && npx playwright install chromium` once from the repo root. `node_modules/` is gitignored. Without it the script skips this step and says so.
 - **Local Claude Code** (on the user's own computer) has no proxy and a home IP, which Instagram blocks far less than cloud IPs. Use it if the cloud keeps getting 401 or 429.

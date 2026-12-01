@@ -32,6 +32,7 @@ When results contain properties from ANY of these chains, IMMEDIATELY pull balan
 - Hilton at 0.4cpp floor (almost always better to pay cash).
 - Marriott at 0.6-0.7cpp.
 - IHG at 0.5cpp across all sources. Almost always better to pay cash.
+  - Buying IHG points on sale doesn't change that. The top tier of the usual "up to 100% bonus" sale on points.com works out to US$ 5.00 per 1,000 points, which is the same 0.5cpp. A sale alone never makes buying worth it. Buy only to top up one specific award whose cash price is clearly higher than the points cost, and add IOF on a Brazilian card. Source: Instagram @bmtdasmilhas, 2026-12-01, https://www.instagram.com/p/DgaHOMmRbJ2/ (December 2026 sale: 80% bonus at US$ 7.50/1,000, 90% at US$ 7.10, 100% at US$ 5.00 from 30,000 points bought). Confidence: UNVERIFIED (one secondary source; the sale is offered only to selected accounts).
 
 Mention transfer opportunities. "Your Chase UR transfers 1:1 to Hyatt. That 25K/night Category 5 hotel is worth $375 in cash. That's 1.5cpp, between the 1.4 conservative floor and 1.7 ceiling. Decent but not exceptional."
 
