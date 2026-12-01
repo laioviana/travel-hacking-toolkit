@@ -21,7 +21,7 @@ The user follows Brazilian miles creators (Instagram carousels, reels, blogs). T
 
 **Instagram script output** (JSON): `author`, `date`, `caption`, and `slides[]`, each with a saved `file` in `.cache/instagram/<code>/` or an `error`.
 
-**How the script gets the post.** It tries a plain fetch of the embed page first. From cloud IPs that usually returns Instagram's login page with no post data. The script then opens the post once in headless Chromium (`scripts/instagram_browser.js`, called automatically). That reads every carousel slide at full size and downloads them. If the post data isn't on the page, it falls back to `og:image`, which is only the first slide, cropped square; the `errors` list says so.
+**How the script gets the post.** It opens the post once in headless Chromium (`scripts/instagram_browser.js`, called automatically). That reads every carousel slide at full size and downloads them. If the post data isn't on the page, it falls back to `og:image`, which is only the first slide, cropped square; the `errors` list says so. It uses one page load per post. If that load is blocked, the script stops instead of making more requests. Without Node or Playwright it falls back to a plain fetch of the embed page, which works from home IPs but usually not from cloud IPs.
 
 - **Read every slide file with the Read tool.** The data in a carousel is in the images, not in the caption. Do this even when the caption looks complete: the image can carry fine print, other tiers or a different date.
 - Read slides in order. A slide marked `video` cannot be read: note it as skipped.

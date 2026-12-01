@@ -6,15 +6,17 @@ the toolkit. Saves the slide images so the agent can read them, instead of the
 user sending screenshots.
 
 How it works:
-  1. Fetches the post's public embed page
-     (https://www.instagram.com/p/<code>/embed/captioned/). It needs no login and
-     carries the caption, the author and, for carousels, the URL of every slide.
-  2. If Instagram serves its login shell instead (common from cloud IPs), opens
-     the post once in headless Chromium (scripts/instagram_browser.js, Node
-     Playwright). That reads the post data the page carries, so every carousel
-     slide comes back at full size, and downloads the images in the same session.
-  3. Falls back to the post page's og: meta tags for the caption if both have none.
-  4. Downloads each slide image to .cache/instagram/<code>/ (gitignored).
+  1. Opens the post once in headless Chromium (scripts/instagram_browser.js, Node
+     Playwright), as a logged-out visitor. That reads the post data the page
+     carries, so every carousel slide comes back at full size, and downloads the
+     images in the same session. One page load per post, because Instagram
+     rate-limits cloud IPs after about one load. If it is blocked (429 or login
+     wall), the script stops there instead of spending more requests.
+  2. Without Node or Playwright, or when the browser finds no post: fetches the
+     public embed page (https://www.instagram.com/p/<code>/embed/captioned/),
+     which works from home IPs but from cloud IPs usually returns a login shell.
+  3. Falls back to the post page's og: meta tags for the caption.
+  4. Downloads each remaining slide image to .cache/instagram/<code>/ (gitignored).
 
 Hard rules:
 - Fail closed. If neither caption nor slides come back, exit 1 and say what failed,
@@ -236,17 +238,32 @@ def run(code, out_dir, images=True, browser=True):
     url = f"https://www.instagram.com/p/{code}/"
     result = {"shortcode": code, "url": url, "author": None, "date": None, "caption": None,
               "is_carousel": False, "slides": [], "errors": []}
+    # Browser first: from cloud IPs the plain embed fetch returns the login shell
+    # and only spends Instagram's rate limit. One page load gets everything.
+    blocked = False
+    if browser:
+        merge_browser(result, run_browser(code, out_dir, images))
+        blocked = any("429" in e or "login wall" in e for e in result["errors"])
+    if any(s.get("file") for s in result["slides"]) and result["caption"]:
+        return finish(result, out_dir, images)
+    if blocked:
+        # More requests now only extend the block.
+        result["errors"].append("stopped after the browser was blocked; wait ~10 min and run once more, "
+                                "or send screenshots")
+        return finish(result, out_dir, images)
+
     try:
         raw, _ = http_get(url + "embed/captioned/")
-        result.update(parse_embed(raw.decode("utf-8", "replace")))
-        if not result["caption"] and not result["slides"]:
+        emb = parse_embed(raw.decode("utf-8", "replace"))
+        for k in ("author", "date", "caption"):
+            result[k] = result[k] or emb[k]
+        if not result["slides"]:
+            result["slides"], result["is_carousel"] = emb["slides"], emb["is_carousel"]
+        if not emb["caption"] and not emb["slides"]:
             result["errors"].append("embed page: HTTP 200 but no post data (Instagram served its "
                                     "login/app shell; retry later or send screenshots)")
     except Exception as e:  # noqa: BLE001 - report every failure by host
         result["errors"].append("embed page: " + describe_error(url, e))
-
-    if not result["slides"] and browser:
-        merge_browser(result, run_browser(code, out_dir, images))
 
     if not result["caption"]:
         try:
@@ -262,6 +279,10 @@ def run(code, out_dir, images=True, browser=True):
         except Exception as e:  # noqa: BLE001
             result["errors"].append("post page: " + describe_error(url, e))
 
+    return finish(result, out_dir, images)
+
+
+def finish(result, out_dir, images):
     for i, s in enumerate(result["slides"], 1):
         s["index"] = i
         if s.get("file"):  # already downloaded by the browser fallback
