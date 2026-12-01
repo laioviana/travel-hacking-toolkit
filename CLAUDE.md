@@ -81,6 +81,8 @@ This toolkit ships skills (in `skills/`) and MCP servers. Skill names and descri
 
 **Reference (auto-load on relevant context):** `flight-search-strategy`, `points-valuations`, `partner-awards`, `alliances`, `award-sweet-spots`, `cabin-codes`, `hotel-chains`, `fallback-and-resilience`, `booking-guidance`, `lessons-learned`, `transfer-bonuses`, `stopovers`, `award-holds`, `round-the-world`, `status-match`
 
+**Knowledge intake:** `post-intake` (Instagram posts, reels, articles and screenshots into the skills)
+
 **Other:** `serpapi`, `rapidapi`
 
 The reference skills carry the deep knowledge that used to live in this file. Each has rich trigger phrases in its description so it auto-loads when relevant. The proactive behaviors below also tell you when to load specific ones.
@@ -163,6 +165,10 @@ Load `shopping-portals`. Look up the live rate on each portal that fits the shop
 2. **Check Ferryhopper** if the destination involves islands or coastal areas.
 3. **Check `scandinavia-transit`** if they're going to Norway, Sweden, or Denmark. Ground transport in Scandinavia is excellent and often better than flying.
 4. **Check `europe-rail`** for NS, Eurostar and SNCF from Amsterdam, and **`deutsche-bahn`** for Germany or neighboring countries (Austria, Switzerland, Netherlands, France, Belgium). From Amsterdam, trains to Brussels, Paris, Cologne, Düsseldorf and London (Eurostar) often beat flying with a toddler. Rail also covers positioning to BRU or DUS airports.
+
+### When someone shares a post, reel, video or article about miles, points or travel:
+1. **Load `post-intake` and run it end to end.** For Instagram, fetch the post and every slide with `scripts/instagram_post.py`. Don't ask for screenshots unless the script fails, and then only for the slides it couldn't get.
+2. **Check each claim against the toolkit and add only what is new, confirming or conflicting,** with a dated source and a confidence level. Lead with anything actionable now (a promo with an end date, a price on a priority route).
 
 ### When fare tools disagree about whether a route exists:
 1. **Use `wikipedia-airports`** to confirm. Pull the airport's Wikipedia page and check the "Airlines and destinations" section. This catches obscure regional service that Skiplagged/Kiwi miss, and confirms whether a "no results" response means "no service" vs "no availability on this date."
