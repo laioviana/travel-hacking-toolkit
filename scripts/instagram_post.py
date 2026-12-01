@@ -201,12 +201,18 @@ def run(code, out_dir, images=True):
     try:
         raw, _ = http_get(url + "embed/captioned/")
         result.update(parse_embed(raw.decode("utf-8", "replace")))
+        if not result["caption"] and not result["slides"]:
+            result["errors"].append("embed page: HTTP 200 but no post data (Instagram served its "
+                                    "login/app shell; retry later or send screenshots)")
     except Exception as e:  # noqa: BLE001 - report every failure by host
         result["errors"].append("embed page: " + describe_error(url, e))
 
     if not result["caption"]:
         try:
-            raw, _ = http_get(url)
+            raw, final = http_get(url)
+            if "/accounts/login" in final:
+                result["errors"].append("post page: redirected to the login wall "
+                                        "(retry later or send screenshots)")
             og = parse_og(raw.decode("utf-8", "replace"))
             result["caption"] = og["caption"]
             if not result["slides"] and og["image"]:
