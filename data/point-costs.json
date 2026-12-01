@@ -1,25 +1,103 @@
 {
   "_meta": {
-    "last_updated": "2026-11-16",
+    "last_updated": "2026-12-01",
     "staleness_days": 45,
     "description": "Market reference prices for buying Brazilian points and miles (R$ per 1,000). The user's own average purchase cost lives in data/my-balances.json (avg_cost_per_milheiro_brl) and always takes precedence. Use these numbers to answer 'is this purchase promo good?' and to compute the effective cost of airline miles after a transfer bonus.",
     "sources": [
       "https://www.milhasbot.com.br/valores-do-milheiro/",
       "https://farejadordemilhas.com.br/comprar-milhas",
-      "https://mai.app.br/blog/transferir-pontos-livelo-para-milhas"
+      "https://mai.app.br/blog/transferir-pontos-livelo-para-milhas",
+      "Instagram reel (screenshot shared 2026-12-01, author handle not visible), Portuguese promo roundup in R$ per milheiro"
     ]
   },
   "formula": "effective_cost_per_airline_milheiro = purchase_cost_per_milheiro / (base_ratio * (1 + bonus_pct/100)). Example: Livelo at R$ 26.00 with +100% to Smiles at 1:1 = 26.00 / 2 = R$ 13.00 per 1,000 Smiles miles.",
   "purchase_reference": {
-    "livelo": { "good_promo_floor_brl": 25.90, "regular_reference_brl": 30.0, "confidence": "LIKELY", "note": "Floor seen in strong promos (MilhasBot, Sep 2026). Regular reference from Mai.app 2026." },
-    "esfera": { "good_promo_floor_brl": 31.50, "confidence": "UNVERIFIED", "note": "Floor per MilhasBot Sep 2026." }
+    "livelo": {
+      "good_promo_floor_brl": 25.9,
+      "regular_reference_brl": 30.0,
+      "confidence": "LIKELY",
+      "note": "Floor seen in strong promos (MilhasBot, Sep 2026). Regular reference from Mai.app 2026."
+    },
+    "esfera": {
+      "good_promo_floor_brl": 31.5,
+      "confidence": "UNVERIFIED",
+      "note": "Floor per MilhasBot Sep 2026."
+    }
   },
   "recent_effective_costs_seen": [
-    { "date": "2026-10", "path": "Esfera -> Smiles (bonificada)", "smiles_milheiro_brl": 15.75, "source": "https://farejadordemilhas.com.br/comprar-milhas", "confidence": "UNVERIFIED" }
+    {
+      "date": "2026-10",
+      "path": "Esfera -> Smiles (bonificada)",
+      "smiles_milheiro_brl": 15.75,
+      "source": "https://farejadordemilhas.com.br/comprar-milhas",
+      "confidence": "UNVERIFIED"
+    }
   ],
   "decision_rules": [
     "A buy + transfer is worth it only if the effective airline milheiro is below what that program's miles will be redeemed at (see brl_milheiro in data/points-valuations.json) AND there is a concrete redemption in sight.",
     "Never transfer Livelo/Esfera without a transfer bonus unless an award is about to disappear; bonuses of 80-100% to Smiles/LATAM/Azul are routine.",
     "Points bought for a specific trip: check that the transfer arrives in time (Livelo up to 7 business days)."
-  ]
+  ],
+  "foreign_purchase_reference": {
+    "note": "Best-promo prices seen for buying non-Brazilian programs directly, converted to R$ per 1,000 by the source. Unclear whether IOF or card FX spread is included. These programs are bought with cash, not via Livelo/Esfera, so compare them with the BR effective costs above (Smiles/LATAM/Azul via bonificada are usually R$ 13-16), not with Livelo's purchase price.",
+    "rule": "A foreign-program purchase only makes sense for a specific award that the user's Brazilian or Dutch currencies cannot reach for fewer R$ in total (miles x cost + taxes). At R$ 70+ per milheiro it needs roughly 5x fewer miles than a Smiles/LATAM/Azul alternative to break even.",
+    "seen": [
+      {
+        "program": "aeroplan",
+        "promo": "buy points, up to 100% bonus",
+        "brl_milheiro": 73,
+        "ends": "2026-12-10",
+        "confidence": "UNVERIFIED",
+        "relevance": "Books TAP and Azul (data/partner-awards.json)."
+      },
+      {
+        "program": "virgin_atlantic",
+        "promo": "buy points, 80% bonus (called best ever)",
+        "brl_milheiro": 77,
+        "ends": "2026-12-31",
+        "confidence": "UNVERIFIED",
+        "relevance": "Books Air France/KLM; also reachable 1:1 from Rove."
+      },
+      {
+        "program": "jetblue",
+        "promo": "buy points, 125% bonus",
+        "brl_milheiro": 79,
+        "ends": "2026-12-31",
+        "confidence": "UNVERIFIED",
+        "relevance": "Reachable 1:1 from Rove. Little use from AMS or Brazil."
+      },
+      {
+        "program": "united",
+        "promo": "buy miles, up to 90% bonus",
+        "brl_milheiro": 110,
+        "ends": "2026-12-31",
+        "confidence": "UNVERIFIED",
+        "relevance": "Also reachable 4:1 from Livelo."
+      },
+      {
+        "program": "alaska",
+        "promo": "buy Atmos points, up to 100% bonus",
+        "brl_milheiro": 112,
+        "ends": "2026-12-19",
+        "confidence": "UNVERIFIED",
+        "relevance": "No transfer path for this user."
+      },
+      {
+        "program": "ihg",
+        "promo": "buy points, 100% bonus",
+        "brl_milheiro": 28,
+        "ends": "2026-12-11",
+        "confidence": "UNVERIFIED",
+        "relevance": "Livelo and Esfera transfer 2:1, so via Livelo at R$ 25.90 costs about R$ 52 per 1,000 IHG; buying direct is cheaper."
+      },
+      {
+        "program": "hyatt",
+        "promo": "buy points, 20% off",
+        "brl_milheiro": 115,
+        "ends": "2026-12-21",
+        "confidence": "UNVERIFIED",
+        "relevance": "No transfer path for this user."
+      }
+    ]
+  }
 }
