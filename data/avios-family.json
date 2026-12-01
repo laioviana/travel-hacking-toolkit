@@ -1,10 +1,11 @@
 {
   "_meta": {
-    "last_updated": "2026-11-25",
+    "last_updated": "2026-12-01",
     "staleness_days": 90,
     "description": "Avios is one currency shared by several programs. Moving Avios between them (\"Combine Avios\") lets a balance in one program book awards priced in another. Use this to route Livelo/Esfera/Amex NL points along the cheapest path into Iberia, and to book BA/Qatar/Aer Lingus-priced awards with Iberia Avios.",
     "confidence_levels": "VERIFIED = primary source + 1 secondary; LIKELY = single primary or multiple secondaries agree; UNVERIFIED = single secondary.",
     "sources": [
+      "https://www.instagram.com/p/DgaQGgaD3sG/ (Huil Tavares carousel, 2026-12-01: per-program sweet spots from Brazil and cancellation fees, single secondary)",
       "https://www.britishairways.com/travel/combine-avios/execclub/_gf/en_gb",
       "https://www.theflightclub.it/en/2026/04/transfer-avios-is-no-longer-immediate-the-new-30-day-rule/",
       "https://headforpoints.com/2018/05/23/how-to-move-avios-from-british-airways-to-iberia-plus",
@@ -19,24 +20,28 @@
   "programs": {
     "iberia": {
       "name": "Iberia Club",
+      "cancellation_fee": "EUR 25 per ticket, free for Iberia Platino (LIKELY) Source: Instagram @huiltavaresfilho, 2026-12-01.",
       "currency": "Avios",
       "seats_aero_source": null,
       "note": "Not on Seats.aero. Off-peak pricing on Iberia metal (e.g. MAD-FOR) is usually the cheapest Avios use."
     },
     "british_airways": {
       "name": "British Airways Club",
+      "cancellation_fee": "GBP 35 per person, Avios refunded (UNVERIFIED) Source: Instagram @huiltavaresfilho, 2026-12-01.",
       "currency": "Avios",
       "seats_aero_source": null,
       "note": "Hub for Combine Avios. Transfers from Qatar and Finnair go through BA."
     },
     "qatar": {
       "name": "Qatar Airways Privilege Club",
+      "cancellation_fee": "USD 25 until 24h before, USD 100 from 24h to 3h before (UNVERIFIED) Source: Instagram @huiltavaresfilho, 2026-12-01.",
       "currency": "Avios",
       "seats_aero_source": "qatar",
       "note": "On Seats.aero, so Qatar results are a stand-in for Avios availability on oneworld partners (Iberia, BA, LATAM is NOT oneworld)."
     },
     "aer_lingus": {
       "name": "Aer Lingus AerClub",
+      "cancellation_fee": "EUR 42.50 per person until 24h before (UNVERIFIED) Source: Instagram @huiltavaresfilho, 2026-12-01.",
       "currency": "Avios",
       "seats_aero_source": null
     },
@@ -47,6 +52,7 @@
     },
     "finnair": {
       "name": "Finnair Plus",
+      "cancellation_fee": "EUR 50, free within 24h of booking if the flight is 7+ days out (UNVERIFIED) Source: Instagram @huiltavaresfilho, 2026-12-01.",
       "currency": "Avios",
       "seats_aero_source": "finnair",
       "note": "Fixed partner chart. LATAM Brazil domestic flights cost 6,000 Avios one way in economy (see finnair_latam_chart), often far below LATAM Pass dynamic prices. LATAM awards are booked by Finnair Plus chat or phone, not online."

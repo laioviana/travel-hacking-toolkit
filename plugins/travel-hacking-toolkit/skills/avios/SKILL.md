@@ -17,7 +17,7 @@ Every fact has a confidence level. Never fill a price from memory. Mark gaps UNV
 - Iberia Club (renamed from Iberia Plus in June 2025) prices its **own flights by distance, with peak and off-peak** dates. A devaluation of roughly 19% landed in June 2025. LIKELY. Source: https://princeoftravel.com/points/iberia-club/
 - **Partner awards (BA, etc.) booked with Iberia use BA pricing, no off-peak.** So Iberia Avios are best used on Iberia metal.
 - Iberia publishes its peak calendar. Check it on iberia.com. The exact page and the Fortaleza peak dates are **UNVERIFIED**. Use the booking calendar view and read the price for the actual date.
-- Booking window about 360 days. Cancelling Iberia metal costs about EUR 25 per booking. LIKELY, single source.
+- Booking window about 360 days. Cancelling an Iberia award costs about EUR 25 per ticket, free for Iberia Platino. LIKELY (two secondary sources agree; the post below says per ticket, the older source per booking). For a family, assume per ticket.
 - Iberia metal surcharges are far lower than BA's. Taxes are paid in cash on top. Convert with `scripts/fx.py`.
 - Iberia runs periodic discount weeks (10 to 20% off Iberia-operated awards) and Esfera to Iberia bonuses. Check `bonificadas` first. Example found: promotion to 2027-03-18 travel, ended 2026-09-23. Source: https://www.melhoresdestinos.com.br/milhas/iberia-voos-avios-20-desconto-set26
 
@@ -32,8 +32,21 @@ Observed award prices (one way, Avios, taxes extra). **These are dated promo or 
 | Economy | from 13,600 (Sept 2026 discount) | https://www.melhoresdestinos.com.br/milhas/iberia-voos-avios-20-desconto-set26 | LIKELY |
 | Economy | from 16,000 (Nov to Dec dates, Feb 2026 article) | https://www.melhoresdestinos.com.br/milhas/passagens-iberia-madri-fev26 | LIKELY |
 | Business | 34,000 to 40,500 (about USD 121 taxes in one example) | https://pontospravoar.com/alerta-passagens-ppv-classe-executiva-iberia-madri-partir-34000-avios/ | UNVERIFIED |
+| Economy FOR to MAD | 16,000 off-peak | Huil Tavares post, 2026-12-01 (see "Brazil departures" below) | LIKELY |
+| Business FOR or REC to MAD | 40,500 off-peak | Huil Tavares post, 2026-12-01 | LIKELY |
 
-The Fortaleza off-peak vs peak price is **UNVERIFIED**.
+The Fortaleza off-peak vs peak price is **UNVERIFIED**. Two sources now agree on 16,000 economy and 40,500 business as the off-peak floor.
+
+**Other Brazilian gateways to Madrid on Iberia metal** (one way, Avios, taxes extra; Huil Tavares post, 2026-12-01, UNVERIFIED):
+
+| Route | Economy | Business | Note |
+|---|---|---|---|
+| Recife to Madrid, nonstop | 16,000 + USD 73 | 40,500 | 9 seats seen on 8 and 10 Feb 2027 (Carnaval), cited as Seats.aero on 2026-12-01 |
+| São Paulo or Rio (GIG) to Madrid | 20,000 off-peak (USD 78 taxes on GRU in Carnaval 2027) | 50,500 off-peak | GIG space seen on 28 Sep 2027 |
+| São Paulo to Ibiza via Madrid | 23,500 | | Iberia on both legs |
+| Within Europe | from 3,500 | | has had a 40% off promo |
+
+Recife prices in the same band as Fortaleza, so it is a second Northeast gateway for AMS to FOR (REC to FOR by LATAM domestic, 6,000 Finnair Avios, see below). Confirm Iberia still flies REC to MAD with `wikipedia-airports` before relying on it. Iberia itself is not a Seats.aero source, so the post's Seats.aero figure likely came from the `qatar` or `american` source: price it on iberia.com.
 
 For AMS to FOR, the AMS to MAD leg is separate: Iberia, KLM, Vueling, Transavia or cash. Alternatively Iberia sells AMS-MAD-FOR on one award. Search the full itinerary on iberia.com.
 
@@ -63,6 +76,8 @@ Source: finnair.com partner award page, checked 2026-11-25. Taxes extra in cash.
 - Connections must be the first possible flight, no stopovers. Whether a connecting domestic itinerary (e.g. GRU–BSB–FOR) is still one 6,000 award is **UNVERIFIED**. Ask the agent to price the full itinerary.
 - **Business:** a July 2026 test found LATAM business space that Iberia and BA could book but Finnair could not. Plan on economy. UNVERIFIED.
 - **Children and infants:** no child discount published. Infant pricing on LATAM through Finnair is **UNVERIFIED**. Ask the agent before moving Avios for a party with a lap infant.
+- **Cancellation:** EUR 50, free within 24 hours of booking when the flight is 7 or more days away. UNVERIFIED (Huil Tavares post, 2026-12-01).
+- **Iberia also books LATAM domestic** with Avios at partner (distance) pricing, including in high season when booked early (same post, no price given, UNVERIFIED). Finnair's fixed 6,000 is probably lower on long domestic legs like GRU–FOR. Price both before moving Avios.
 
 **Getting Avios into Finnair Plus** (`cheapest_paths_into_finnair`):
 
@@ -74,6 +89,45 @@ Source: finnair.com partner award page, checked 2026-11-25. Taxes extra in cash.
 | Livelo | Livelo to Qatar 3:1, then Qatar to BA to Finnair combine | 3.0 | LIKELY |
 
 The combine rules above apply (1:1, matching names, 30-day account age). Open the Finnair Plus account early so it clears the 30-day rule before you need it.
+
+## Brazil departures on the other Avios programs
+
+From an Instagram carousel by @huiltavaresfilho (Huil Tavares), "Avios não é só British", 2026-12-01. It cites Seats.aero on 2026-12-01 for the Brazil and London routes, and Head for Points, Passageiro de Primeira and the programs' own sites for the rest. All **UNVERIFIED** (single secondary source). Re-check on the program's site before moving points.
+
+**British Airways from Brazil: taxes are tiny.** BA's usual heavy surcharges do not show on departures from Brazil:
+
+| Route (one way) | Avios | Taxes | Note |
+|---|---|---|---|
+| GRU to London, nonstop, economy | 38,500 | USD 13 | BA246, Feb 2027 |
+| GRU to London, premium economy | 55,000 | USD 13 | several dates |
+| GIG to London, nonstop, premium economy | 55,000 | USD 12 | BA248, Jan and Feb 2027 |
+| GRU or GIG to London, business (Club Suite) | 110,000 | USD 12 to 13 | |
+| UK domestic from London | 10,000 | about USD 5 | |
+| GRU to Madrid on Iberia, booked with BA | 20,000 | USD 78 | Carnaval 2027 |
+
+The low taxes are for Brazil departures only. The London to Brazil direction is not covered and normally carries BA surcharges and UK APD. Lap infant on BA: 10% of the adult Avios price.
+
+**Qatar Privilege Club** (Livelo's path in, 3:1):
+- Qsuite business from Brazil from 70,000 one way, off-peak. Doha to London Qsuite from 42,500 one way, off-peak.
+- First prices at the business rate when first is only on the shortest segment of the trip.
+- Cash + Avios is available. **Privilege Deals:** monthly award promos up to 25% off.
+- JetBlue awards: Mint US to Europe 78,000, US domestic economy 9,500 (already in `award-sweet-spots`).
+
+**Finnair Plus partner chart beyond LATAM** (one way, economy / business): Cathay from Hong Kong to China, Taiwan, Philippines 11,000 / 18,000; Cathay within Asia, Middle East, India 22,000 / 55,000; Cathay Asia to Europe or South Africa business 72,500, first 110,000; Cathay Asia to the Americas or South Pacific business 85,000, first 120,000; Qantas within Australia and Australia to New Zealand 13,000 / 22,500; Australia or NZ to Tahiti 15,000 / 35,000; Australia or NZ to Asia 25,000 / 65,000.
+
+**Cancellation fees** (per person unless noted):
+
+| Program | Fee | Confidence |
+|---|---|---|
+| Iberia | EUR 25 per ticket, free for Platino | LIKELY |
+| British Airways | GBP 35, Avios refunded | UNVERIFIED |
+| Qatar | USD 25 until 24h before departure, USD 100 from 24h to 3h before | UNVERIFIED |
+| Finnair | EUR 50, free within 24h of booking if the flight is 7+ days out | UNVERIFIED |
+| Aer Lingus | EUR 42.50, until 24h before departure | UNVERIFIED |
+
+For a family this is the cost of a wrong guess: a party of four on Qatar inside 24 hours is USD 400.
+
+The same post says Avios are bookable on 35 airlines (American, Alaska, LATAM, Cathay, JAL, Qantas, JetBlue, Malaysia, Royal Air Maroc and others) and also used by Vueling and Loganair. Which program reaches which carrier is in `partner-awards` and `alliances`.
 
 ## Availability: Seats.aero `qatar` as stand-in
 
