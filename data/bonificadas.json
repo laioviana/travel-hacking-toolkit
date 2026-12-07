@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "last_updated": "2026-11-30",
+    "last_updated": "2026-12-07",
     "staleness_days": 7,
     "description": "Brazilian transfer bonuses (bonificadas) and point-purchase promos announced in the last 14 days, extracted from blog headlines. Only headline facts are stored; open the post (url) for end date, club-only tiers and minimums before acting.",
     "sources": [
@@ -17,104 +17,85 @@
   },
   "promos": [
     {
-      "kind": "purchase_promo",
-      "pct": 55,
-      "pct_is_max": true,
-      "to_program": "esfera",
-      "from": null,
-      "includes_livelo": false,
-      "includes_esfera": true,
-      "end_date_inclusive": "2026-11-30",
-      "title": "Acaba hoje! Compre pontos Esfera com até 55% de desconto com o cupom do PPV",
-      "published": "2026-11-30",
-      "status": "active",
-      "urls": [
-        "https://pontospravoar.com/acaba-hoje-compre-pontos-esfera-ate-55-porcento-desconto-cupom-ppv/"
-      ],
-      "sources": [
-        "pontospravoar"
-      ],
-      "confidence": "UNVERIFIED"
-    },
-    {
       "kind": "transfer_bonus",
-      "pct": 120,
+      "pct": 70,
       "pct_is_max": true,
-      "to_program": "azul",
-      "from": null,
-      "includes_livelo": false,
-      "includes_esfera": false,
-      "end_date_inclusive": "2026-11-30",
-      "title": "Só hoje! Azul Fidelidade oferece até 120% de bônus na transferência de pontos Uau CAIXA",
-      "published": "2026-11-30",
-      "status": "active",
-      "urls": [
-        "https://pontospravoar.com/so-hoje-azul-fidelidade-oferece-ate-120-porcento-bonus-transferencia-pontos-uau-caixa/",
-        "https://passageirodeprimeira.com/so-hoje-voce-pode-ganhar-ate-120-bonus-transferencias-pontos-uau-caixa/"
-      ],
-      "sources": [
-        "passageirodeprimeira",
-        "pontospravoar"
-      ],
-      "confidence": "LIKELY"
-    },
-    {
-      "kind": "transfer_bonus",
-      "pct": 25,
-      "pct_is_max": true,
-      "to_program": "latam_pass",
-      "from": null,
-      "includes_livelo": false,
-      "includes_esfera": false,
-      "end_date_inclusive": "2026-11-30",
-      "title": "Últimas horas! ALL Accor oferece até 25% de bônus nas transferências de milhas do LATAM Pass",
-      "published": "2026-11-30",
-      "status": "active",
-      "urls": [
-        "https://passageirodeprimeira.com/ultimas-horas-all-accor-oferece-ate-25-de-bonus-nas-transferencias-de-milhas-do-latam-pass/",
-        "https://pontospravoar.com/ultimas-horas-ganhe-25-porcento-bonus-transferencia-parceiros-selecionados-latam-pass/",
-        "https://passageirodeprimeira.com/ultimo-dia-para-ganhar-25-de-bonus-nas-transferencias-de-pontos-dos-cartoes-para-o-latam-pass/"
-      ],
-      "sources": [
-        "passageirodeprimeira",
-        "pontospravoar"
-      ],
-      "confidence": "LIKELY"
-    },
-    {
-      "kind": "purchase_promo",
-      "pct": 50,
-      "pct_is_max": true,
-      "to_program": null,
+      "to_program": "smiles",
       "from": null,
       "includes_livelo": false,
       "includes_esfera": false,
       "end_date_inclusive": null,
-      "title": "Compre milhas no AAdvantage com até 50% de desconto",
-      "published": "2026-11-29",
+      "title": "Smiles e Sicredi: até 70% de bônus na transferência de pontos",
+      "published": "2026-12-07",
       "status": "check_post",
       "urls": [
-        "https://passageirodeprimeira.com/compre-milhas-aadvantage-com-ate-50-desconto/"
+        "https://pontospravoar.com/smiles-sicredi-ate-70-porcento-bonus-transferencia-pontos/"
       ],
       "sources": [
-        "passageirodeprimeira"
+        "pontospravoar"
       ],
       "confidence": "UNVERIFIED"
     },
     {
-      "kind": "purchase_promo",
+      "kind": "transfer_bonus",
       "pct": 100,
       "pct_is_max": true,
-      "to_program": null,
-      "from": null,
+      "to_program": "azul",
+      "from": [
+        "inter"
+      ],
       "includes_livelo": false,
       "includes_esfera": false,
       "end_date_inclusive": null,
-      "title": "IHG Rewards oferece até 100% de bônus na compra de pontos",
-      "published": "2026-11-29",
+      "title": "Receba até 100% de bônus na transferência de pontos do Inter Loop para o Azul Fidelidade",
+      "published": "2026-12-07",
       "status": "check_post",
       "urls": [
-        "https://passageirodeprimeira.com/ihg-rewards-oferece-ate-100-de-bonus-na-compra-de-pontos-18/"
+        "https://pontospravoar.com/receba-ate-100-porcento-bonus-transferencia-pontos-inter-loop-azul-fidelidade/",
+        "https://passageirodeprimeira.com/azul-fidelidade-oferece-ate-120-de-bonus-nas-transferencias-de-pontos-do-inter-loop-3/"
+      ],
+      "sources": [
+        "passageirodeprimeira",
+        "pontospravoar"
+      ],
+      "confidence": "LIKELY"
+    },
+    {
+      "kind": "transfer_bonus",
+      "pct": 100,
+      "pct_is_max": true,
+      "to_program": "azul",
+      "from": [
+        "itau"
+      ],
+      "includes_livelo": false,
+      "includes_esfera": false,
+      "end_date_inclusive": null,
+      "title": "Azul Fidelidade oferece até 100% de bônus nas transferências de pontos do Itaú",
+      "published": "2026-12-07",
+      "status": "check_post",
+      "urls": [
+        "https://passageirodeprimeira.com/azul-fidelidade-oferece-ate-100-de-bonus-nas-transferencias-de-pontos-do-itau-3/"
+      ],
+      "sources": [
+        "passageirodeprimeira"
+      ],
+      "confidence": "LIKELY"
+    },
+    {
+      "kind": "purchase_promo",
+      "pct": 56,
+      "pct_is_max": true,
+      "to_program": "livelo",
+      "from": null,
+      "includes_livelo": true,
+      "includes_esfera": false,
+      "end_date_inclusive": null,
+      "title": "Livelo oferece até 56% de desconto na compra de pontos para assinantes do Clube – milheiro a partir de R$ 29,88",
+      "published": "2026-12-04",
+      "status": "check_post",
+      "urls": [
+        "https://passageirodeprimeira.com/livelo-oferece-ate-56-de-desconto-na-compra-de-pontos-para-assinantes-do-clube-milheiro-a-partir-de-r-2988/"
       ],
       "sources": [
         "passageirodeprimeira"
@@ -122,24 +103,48 @@
       "confidence": "UNVERIFIED"
     },
     {
-      "kind": "purchase_promo",
-      "pct": 55,
+      "kind": "transfer_bonus",
+      "pct": 100,
       "pct_is_max": true,
-      "to_program": "esfera",
-      "from": null,
-      "includes_livelo": false,
-      "includes_esfera": true,
-      "end_date_inclusive": null,
-      "title": "Compre pontos na Blackíssima da Esfera com até 55% de desconto com o cupom do PPV",
-      "published": "2026-11-27",
-      "status": "check_post",
+      "to_program": "azul",
+      "from": [
+        "livelo"
+      ],
+      "includes_livelo": true,
+      "includes_esfera": false,
+      "end_date_inclusive": "2026-12-04",
+      "title": "Último dia! Azul Fidelidade oferece até 100% de bônus nas transferências da Livelo",
+      "published": "2026-12-04",
+      "status": "expired",
       "urls": [
-        "https://pontospravoar.com/compre-pontos-blackissima-esfera-ate-55-porcento-desconto-cupom-ppv/"
+        "https://passageirodeprimeira.com/ultimo-dia-azul-fidelidade-oferece-ate-100-de-bonus-nas-transferencias-da-livelo/"
       ],
       "sources": [
-        "pontospravoar"
+        "passageirodeprimeira"
       ],
-      "confidence": "UNVERIFIED"
+      "confidence": "LIKELY"
+    },
+    {
+      "kind": "transfer_bonus",
+      "pct": 100,
+      "pct_is_max": true,
+      "to_program": "azul",
+      "from": [
+        "c6"
+      ],
+      "includes_livelo": false,
+      "includes_esfera": false,
+      "end_date_inclusive": null,
+      "title": "Azul oferece até 100% de bônus nas transferências de pontos do C6 Bank",
+      "published": "2026-12-04",
+      "status": "check_post",
+      "urls": [
+        "https://passageirodeprimeira.com/azul-oferece-ate-100-de-bonus-nas-transferencias-de-pontos-do-c6-bank-2/"
+      ],
+      "sources": [
+        "passageirodeprimeira"
+      ],
+      "confidence": "LIKELY"
     }
   ]
 }
