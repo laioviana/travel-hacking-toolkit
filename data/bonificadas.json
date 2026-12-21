@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-21",
     "staleness_days": 7,
     "description": "Brazilian transfer bonuses (bonificadas) and point-purchase promos announced in the last 14 days, extracted from blog headlines. Only headline facts are stored; open the post (url) for end date, club-only tiers and minimums before acting.",
     "sources": [
@@ -25,39 +25,14 @@
       "includes_livelo": true,
       "includes_esfera": false,
       "end_date_inclusive": null,
-      "title": "Prorrogou! Compre pontos Livelo com 55% de desconto e ganhe 10% de bônus",
-      "published": "2026-12-14",
+      "title": "Livelo oferece 55% de desconto na compra de pontos – milheiro a partir de R$ 29,93",
+      "published": "2026-12-21",
       "status": "check_post",
       "urls": [
-        "https://pontospravoar.com/prorrogou-compre-pontos-livelo-55-porcento-desconto-ganhe-10-porcento-bonus/",
-        "https://pontospravoar.com/por-poucas-horas-compre-pontos-livelo-55-porcento-desconto-ganhe-10-porcento-bonus/",
-        "https://passageirodeprimeira.com/ate-15h-livelo-oferece-55-de-desconto-na-compra-de-pontos-10-de-bonus-milheiro-a-partir-de-r-2803/"
+        "https://passageirodeprimeira.com/livelo-oferece-55-de-desconto-na-compra-de-pontos-milheiro-a-partir-de-r-2993/"
       ],
       "sources": [
-        "passageirodeprimeira",
-        "pontospravoar"
-      ],
-      "confidence": "LIKELY"
-    },
-    {
-      "kind": "transfer_bonus",
-      "pct": 80,
-      "pct_is_max": true,
-      "to_program": "smiles",
-      "from": [
-        "itau"
-      ],
-      "includes_livelo": false,
-      "includes_esfera": false,
-      "end_date_inclusive": null,
-      "title": "Smiles e Itaú com até 80% de bônus na transferência de pontos",
-      "published": "2026-12-14",
-      "status": "check_post",
-      "urls": [
-        "https://pontospravoar.com/smiles-itau-ate-80-porcento-bonus-transferencia-pontos/"
-      ],
-      "sources": [
-        "pontospravoar"
+        "passageirodeprimeira"
       ],
       "confidence": "UNVERIFIED"
     },
@@ -69,34 +44,12 @@
       "from": null,
       "includes_livelo": false,
       "includes_esfera": false,
-      "end_date_inclusive": null,
-      "title": "Novidade! Azul Fidelidade e PicPay anunciam parceria e estreiam com até 100% de bônus na transferência",
-      "published": "2026-12-14",
-      "status": "check_post",
+      "end_date_inclusive": "2026-12-17",
+      "title": "Últimas horas: Azul Fidelidade e PicPay oferecem até 100% de bônus na transferência de cashback em pontos",
+      "published": "2026-12-17",
+      "status": "expired",
       "urls": [
-        "https://pontospravoar.com/azul-fidelidade-e-picpay-parceria-bonus-transferencia/",
         "https://passageirodeprimeira.com/azul-fidelidade-e-picpay-anunciam-parceria-com-ate-100-de-bonus-na-transferencia-de-cashback-em-pontos/"
-      ],
-      "sources": [
-        "passageirodeprimeira",
-        "pontospravoar"
-      ],
-      "confidence": "LIKELY"
-    },
-    {
-      "kind": "transfer_bonus",
-      "pct": 35,
-      "pct_is_max": false,
-      "to_program": "latam_pass",
-      "from": null,
-      "includes_livelo": false,
-      "includes_esfera": false,
-      "end_date_inclusive": null,
-      "title": "É cliente Nubank Ultravioleta? Ative o Modo LATAM Pass e ganhe 35% de bônus na primeira transferência",
-      "published": "2026-12-14",
-      "status": "check_post",
-      "urls": [
-        "https://passageirodeprimeira.com/e-cliente-nubank-ultravioleta-ative-modo-latam-pass-ganhe-35-bonus-primeira-transferencia/"
       ],
       "sources": [
         "passageirodeprimeira"
