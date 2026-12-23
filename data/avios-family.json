@@ -1,10 +1,13 @@
 {
   "_meta": {
-    "last_updated": "2026-12-01",
+    "last_updated": "2026-12-23",
     "staleness_days": 90,
     "description": "Avios is one currency shared by several programs. Moving Avios between them (\"Combine Avios\") lets a balance in one program book awards priced in another. Use this to route Livelo/Esfera/Amex NL points along the cheapest path into Iberia, and to book BA/Qatar/Aer Lingus-priced awards with Iberia Avios.",
     "confidence_levels": "VERIFIED = primary source + 1 secondary; LIKELY = single primary or multiple secondaries agree; UNVERIFIED = single secondary.",
     "sources": [
+      "https://www.instagram.com/p/DhShK_OlDbl/ (@samuelpassagenstop carousel, 2026-12-23: matching account details, EUR 10 person-to-person transfer)",
+      "https://www.finnair.com/us-en/frequently-asked-questions/finnair-plus/can-i-transfer-avios-to-someone-else--1905260",
+      "https://www.headforpoints.com/2026/06/30/how-to-transfer-avios-to-another-person-2/",
       "https://www.instagram.com/p/DgaQGgaD3sG/ (Huil Tavares carousel, 2026-12-01: per-program sweet spots from Brazil and cancellation fees, single secondary)",
       "https://www.britishairways.com/travel/combine-avios/execclub/_gf/en_gb",
       "https://www.theflightclub.it/en/2026/04/transfer-avios-is-no-longer-immediate-the-new-30-day-rule/",
@@ -72,7 +75,7 @@
       "confidence": "LIKELY"
     },
     {
-      "rule": "Name on both accounts must match. Moves are done from the BA 'Combine Avios' tool or the Qatar 'Manage your Avios' page.",
+      "rule": "First name, surname and email must match on both accounts, and date of birth where registered (VERIFIED for Finnair links; one post adds phone number, UNVERIFIED). Moves are done from the BA 'Combine Avios' tool or the Qatar 'Manage your Avios' page.",
       "confidence": "LIKELY"
     },
     {
@@ -80,6 +83,20 @@
       "confidence": "UNVERIFIED"
     }
   ],
+  "person_to_person_transfer": {
+    "via": "Finnair Plus (Finnair Shop)",
+    "fee_eur": 10,
+    "fee_eur_customer_service": 20,
+    "sender_min_membership_days": 90,
+    "junior_account_can_receive": false,
+    "annual_buy_or_receive_cap_avios": 200000,
+    "annual_cap_note": "Finnair states no limit on member transfers, but also a 200,000 per calendar year cap on Avios bought or received. Whether transfers count is unclear.",
+    "path": "Sender's Avios program -> sender's Finnair Plus (free) -> recipient's Finnair Plus (EUR 10) -> recipient's Avios program (free)",
+    "alternative": "British Airways: GBP 50 per transfer of up to 60,000 Avios (LIKELY)",
+    "confidence": "VERIFIED",
+    "checked": "2026-12-23",
+    "source": "https://www.finnair.com/us-en/frequently-asked-questions/finnair-plus/can-i-transfer-avios-to-someone-else--1905260"
+  },
   "cheapest_paths_into_iberia": [
     {
       "from": "esfera",
