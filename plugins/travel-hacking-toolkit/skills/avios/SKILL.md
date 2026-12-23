@@ -145,10 +145,28 @@ From `data/avios-family.json` and `data/transfer-partners.json`:
 | Livelo | Livelo to Qatar 3:1, then Qatar to BA to Iberia (combine) | 3.0 (direct to Iberia is 3.5) | LIKELY |
 | Amex NL MR | MR to BA 5:4, then BA to Iberia combine | 1.25 (direct to Iberia is 1.5) | UNVERIFIED |
 
-- Combine ratio 1:1. Name must match. Account must be at least 30 days old to move Avios out. **One 2026 source says Avios combined into Iberia are locked for 90 days. UNVERIFIED, conflicts with the data file.** Plan 3 months ahead, or test with a small amount early. Source: https://princeoftravel.com/points/iberia-club/
+- Combine is free, ratio 1:1. **First name, surname and email must be identical on both accounts**, and date of birth too where both have it. A mismatch blocks the link (VERIFIED for Finnair, LIKELY for the others). One post adds phone number (UNVERIFIED, @samuelpassagenstop, 2026-12-23). Register every Avios account with the same details from the start. Account must be at least 30 days old to move Avios out. **One 2026 source says Avios combined into Iberia are locked for 90 days. UNVERIFIED, conflicts with the data file.** Plan 3 months ahead, or test with a small amount early. Source: https://princeoftravel.com/points/iberia-club/
 - Transfers into BA/Qatar and the combine take time. Iberia has **no holds** (`award-holds`), so move the Avios first only after confirming space and the combine timing, and buy only what the award needs.
 - Always check `bonificadas` for an Esfera to Iberia bonus. Esfera at 2:1 plus a bonus is usually the cheapest Avios.
 - **Compare against the cost basis.** The cost of an Avios is the source currency cost basis times the ratio.
+
+## Sending Avios to another person (EUR 10 via Finnair)
+
+Finnair Plus sends Avios to any other Finnair Plus member for a **flat EUR 10**, whatever the amount. BA charges GBP 50 per transfer of up to 60,000. Use it to bring two people's Avios together for one award.
+
+**Path:** sender's BA (or other Avios program) to the sender's own Finnair Plus (free, 1:1), then Finnair Shop to the other person's Finnair Plus (EUR 10), then the other person's combine to BA, Iberia or Qatar (free, 1:1).
+
+| Rule | Confidence |
+|---|---|
+| EUR 10 online in Finnair Shop. EUR 20 through customer service. | VERIFIED |
+| Sender must have been a Finnair Plus member for 90 days to do it online. Newer members can use customer service. | VERIFIED |
+| Not possible to a Finnair Plus Junior account. | VERIFIED |
+| Finnair sets no limit per transfer or on how often, but a member can buy or receive at most 200,000 Avios per calendar year in total. Whether member transfers count toward that is unclear, so check before moving more. | LIKELY |
+| Moving Avios does not restart the 18-month expiry clock. Check that the receiving account has recent activity. | UNVERIFIED |
+
+Before paying the EUR 10, check two cheaper answers: booking the award for the other person straight from the holder's account (`data/family-booking.json`), and free pooling (below). Open each person's Finnair Plus account early, because of the 90 days.
+
+Sources: https://www.finnair.com/us-en/frequently-asked-questions/finnair-plus/can-i-transfer-avios-to-someone-else--1905260 and https://www.headforpoints.com/2026/06/30/how-to-transfer-avios-to-another-person-2/ (both read as search extracts on 2026-12-23, not the full pages). First seen in Instagram @samuelpassagenstop, 2026-12-23, https://www.instagram.com/p/DhShK_OlDbl/, which gives the EUR 10 fee without naming Finnair.
 
 ## Pooling
 
